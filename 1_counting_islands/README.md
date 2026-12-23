@@ -2,7 +2,7 @@
 
 The script counts islands on an M x N map, where 1 is land and 0 is ocean. It reads the map from standard input and prints one number.
 
-There are no dependencies. Python 3.11 or newer is enough.
+The script has no dependencies. Python 3.11 or newer is enough. Only the tests need `pytest`.
 
 ## Run
 
@@ -17,6 +17,13 @@ In PowerShell:
 Expected output: `2`.
 
 The first line is `M N` (rows, columns), followed by the matrix.
+
+## Check
+
+    python -m pip install -r requirements.txt
+    python -m pytest -v
+
+The tests cover the three task examples, empty and non-square maps, diagonal contact, a 1000 x 1000 island, an unchanged input grid, and every kind of invalid input.
 
 ## How a result is calculated
 
