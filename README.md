@@ -4,18 +4,21 @@ The repository solves three separate tasks of a Data Science Engineer test assig
 
 There is no interface. Everything runs from the terminal. Python 3.12 or newer is enough to run and check the project; it was checked on Python 3.13 on Windows.
 
-## Run
+## Setup
 
     git clone https://github.com/MykhailoSadruk/islands-regression-mnist.git
     cd islands-regression-mnist
+
+Create and activate an environment. In Windows PowerShell:
+
     python -m venv .venv
-
-Activate the environment. In Windows PowerShell:
-
     .venv\Scripts\Activate.ps1
+
+If PowerShell blocks the activation script, run `Set-ExecutionPolicy -Scope Process RemoteSigned` first. It only affects the current window.
 
 On Linux or macOS:
 
+    python3 -m venv .venv
     source .venv/bin/activate
 
 Install the dependencies of all three tasks:
@@ -24,12 +27,30 @@ Install the dependencies of all three tasks:
 
 PyTorch is a large download and is needed only for task 3. Each task also has its own `requirements.txt` and README, so it can be set up alone.
 
+## Run
+
+All commands start from the repository root.
+
+### 1. Counting islands
+
+In Windows PowerShell:
+
+    "3 4`n0 0 0 1`n0 0 1 1`n0 1 0 1" | python 1_counting_islands/islands.py
+
+On Linux, macOS or Git Bash:
+
+    printf '3 4\n0 0 0 1\n0 0 1 1\n0 1 0 1\n' | python 1_counting_islands/islands.py
+
+Expected output: `2`.
+
+### 2. Regression
+
 The data is not in the repository: `train.csv` is 75 MB. Put `train.csv` and `hidden_test.csv` from the assignment into `2_tabular_regression/data/`, then:
 
     python 2_tabular_regression/predict.py
     python 2_tabular_regression/train.py
 
-`predict.py` works right away, because the trained model is in the repository. It writes 10,000 rows to `2_tabular_regression/predictions.csv`. That file is already there too, and a new run gives the same numbers.
+`predict.py` works without training, because the trained model is in the repository. It writes 10,000 rows to `2_tabular_regression/predictions.csv`. That file is already there too, and a new run gives the same numbers.
 
 Expected result of `train.py`, RMSE on a 20% holdout:
 
@@ -40,6 +61,14 @@ Expected result of `train.py`, RMSE on a 20% holdout:
 | Linear regression, `x6^2` and `x7` | 1.2e-13 |
 
 The last value is floating-point rounding error, so its digits may differ between machines.
+
+### 3. MNIST classifier
+
+    cd 3_mnist_classifier
+    python -c "import numpy as np; from classifier import DigitClassifier; print(DigitClassifier('cnn').predict(np.zeros((28, 28, 1))))"
+    cd ..
+
+It prints one digit from 0 to 9. Replace `cnn` with `rf` or `rand` to use another model.
 
 ## Check
 
